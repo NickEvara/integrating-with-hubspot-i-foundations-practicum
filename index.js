@@ -1,7 +1,7 @@
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '.env') });
 const express = require('express');
 const axios = require('axios');
-const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -34,7 +34,7 @@ app.get('/', async (req, res) => {
   try {
     const client = hubspotClient();
     const resp = await client.get(`/crm/v3/objects/${OBJECT_TYPE}`, {
-      params: { limit: 100 }
+      params: { limit: 100, properties: ['name','aum','fund_type','crd_id'].join(',') }
     });
     const records = resp.data.results || [];
     res.render('homepage', { title: 'Homepage | Integrating With HubSpot I Practicum', records, objectType: OBJECT_TYPE });
@@ -52,18 +52,24 @@ app.get('/update-cobj', (req, res) => {
 // Handle form submit to create a new CRM record
 app.post('/update-cobj', async (req, res) => {
   try {
-    // Expect a JSON string in 'properties' field, or key/value pairs
     let properties = {};
+
     if (req.body.properties) {
       try {
         properties = JSON.parse(req.body.properties);
       } catch (e) {
-        // not json, try to treat as simple name field
         properties = { name: req.body.properties };
       }
     } else {
-      // include all other fields as properties
-      Object.keys(req.body).forEach(k => { properties[k] = req.body[k]; });
+      if (req.body.name) {
+        properties.name = req.body.name;
+      }
+
+      Object.keys(req.body).forEach(k => {
+        if (k !== 'name' && k !== 'properties') {
+          properties[k] = req.body[k];
+        }
+      });
     }
 
     const client = hubspotClient();
