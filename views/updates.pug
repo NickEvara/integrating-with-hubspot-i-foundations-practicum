@@ -10,7 +10,11 @@ html
       a(href='/') Return to the homepage
     form(action='/update-cobj' method='post')
       p
-        label(for='properties') Properties (JSON or simple text):
+        label(for='name') Name:
+        br
+        input(name='name' id='name' type='text' placeholder='Enter a record name')
+      p
+        label(for='properties') Optional properties (JSON):
         br
         textarea(name='properties' id='properties' rows='6' cols='60')
       p

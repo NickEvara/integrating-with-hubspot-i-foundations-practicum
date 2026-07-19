@@ -22,10 +22,10 @@ npm start
 
 Custom object list link for submission
 
-Add the list-view URL for the custom object you created in your own HubSpot test account to this README before submitting:
+Use this list-view URL for the custom object created in the HubSpot test account:
 
 ```
-https://app.hubspot.com/contacts/<test-account-id>/objects/<custom-object-id>/views/all/list
+https://app.hubspot.com/contacts/51703754/objects/2-66071854/views/all/list
 ```
 
 Notes
