@@ -34,7 +34,7 @@ app.get('/', async (req, res) => {
   try {
     const client = hubspotClient();
     const resp = await client.get(`/crm/v3/objects/${OBJECT_TYPE}`, {
-      params: { limit: 100 }
+      params: { limit: 100, properties: ['name','aum','fund_type','crd_id'].join(',') }
     });
     const records = resp.data.results || [];
     res.render('homepage', { title: 'Homepage | Integrating With HubSpot I Practicum', records, objectType: OBJECT_TYPE });
