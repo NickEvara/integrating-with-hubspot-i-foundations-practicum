@@ -1,0 +1,17 @@
+doctype html
+html
+  head
+    meta(charset='utf-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1')
+    title= title
+  body
+    h1= title
+    p
+      a(href='/') Return to the homepage
+    form(action='/update-cobj' method='post')
+      p
+        label(for='properties') Properties (JSON or simple text):
+        br
+        textarea(name='properties' id='properties' rows='6' cols='60')
+      p
+        button(type='submit') Submit
