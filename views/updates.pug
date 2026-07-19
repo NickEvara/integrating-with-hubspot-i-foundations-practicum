@@ -10,8 +10,28 @@ html
       a(href='/') Return to the homepage
     form(action='/update-cobj' method='post')
       p
-        label(for='properties') Properties (JSON or simple text):
+        label(for='name') Name:
         br
-        textarea(name='properties' id='properties' rows='6' cols='60')
+        input(name='name' id='name' type='text' placeholder='Enter a record name')
+      p
+        label(for='aum') AUM:
+        br
+        input(name='aum' id='aum' type='number' step='any' placeholder='Total AUM')
+      p
+        label(for='fund_type') Type:
+        br
+        select(name='fund_type' id='fund_type')
+          option(value='') -- select --
+          option(value='hedge_fund') Hedge fund
+          option(value='private_equity') Private Equity
+          option(value='vc') VC
+      p
+        label(for='crd_id') CRD ID:
+        br
+        input(name='crd_id' id='crd_id' type='text' placeholder='CRD ID')
+      p
+        label(for='properties') Optional additional properties (JSON):
+        br
+        textarea(name='properties' id='properties' rows='4' cols='60')
       p
         button(type='submit') Submit

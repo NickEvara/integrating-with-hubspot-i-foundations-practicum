@@ -22,13 +22,19 @@ html
         thead
           tr
             th ID
-            th Properties
+            th Name
+            th AUM
+            th Type
+            th CRD ID
         tbody
           each rec in records
+            - const p = rec.properties || {}
             tr
               td #{rec.id}
-              td
-                pre= JSON.stringify(rec.properties, null, 2)
+              td #{p.name || ''}
+              td #{p.aum || ''}
+              td #{p.fund_type || ''}
+              td #{p.crd_id || ''}
     hr
     p
       | Object type: #{objectType}
